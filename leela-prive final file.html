@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leela Privé — Elevated Privileges. Exclusive Recognition.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ivory:    #F9F6F0;
+      --cream:    #EFE9DC;
+      --gold:     #B89A5A;
+      --gold-lt:  #D4B87A;
+      --ink:      #1A1612;
+      --ink-mid:  #3E342A;
+      --ink-soft: #7A6E63;
+      --rule:     #D8CFC3;
+      --white:    #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 60px;
+      background: rgba(249,246,240,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; font-weight: 400; letter-spacing: 0.12em;
+      color: var(--gold); text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--ivory);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; text-align: center;
+      padding: 120px 40px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Subtle mandala-like decorative ring — the signature */
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 560px; height: 560px;
+      border-radius: 50%;
+      border: 1px solid rgba(184,154,90,0.18);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -52%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 680px; height: 680px;
+      border-radius: 50%;
+      border: 1px solid rgba(184,154,90,0.09);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -52%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 7vw, 88px);
+      font-weight: 400; line-height: 1.1;
+      color: var(--ink); letter-spacing: 0.01em;
+      max-width: 780px;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      margin-top: 28px; font-size: 15px; color: var(--ink-mid);
+      max-width: 480px; line-height: 1.8; letter-spacing: 0.02em;
+    }
+    .hero-cta {
+      margin-top: 52px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-block; padding: 14px 44px;
+      background: var(--gold); color: var(--white);
+      font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background .25s, transform .15s;
+      font-family: 'Jost', sans-serif;
+    }
+    .btn-primary:hover { background: var(--ink); transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-block; padding: 14px 44px;
+      background: transparent; color: var(--ink);
+      font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+      text-decoration: none; border: 1px solid var(--ink-mid); cursor: pointer;
+      transition: border-color .25s, color .25s;
+      font-family: 'Jost', sans-serif;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 100px 60px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px; display: block;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 300; line-height: 1.18; color: var(--ink);
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    hr.rule { border: none; border-top: 1px solid var(--rule); margin: 48px 0; }
+
+    /* ── INTRO STRIP ── */
+    .intro {
+      background: var(--white); padding: 72px 60px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .intro-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .intro-text p { color: var(--ink-mid); font-size: 15px; margin-bottom: 16px; }
+    .intro-stat {
+      display: flex; flex-direction: column; gap: 32px;
+    }
+    .stat-card {
+      padding: 32px; border: 1px solid var(--rule);
+      background: var(--ivory);
+    }
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 44px; font-weight: 300; color: var(--gold); line-height: 1;
+    }
+    .stat-desc { font-size: 12px; letter-spacing: 0.08em; color: var(--ink-soft); margin-top: 6px; }
+
+    /* ── BENEFITS ── */
+    .benefits { background: var(--ivory); }
+    .benefits-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px; margin-top: 56px;
+      border: 1px solid var(--rule);
+    }
+    .benefit-item {
+      background: var(--white); padding: 40px 36px;
+      border: none; position: relative;
+      transition: background .2s;
+    }
+    .benefit-item:hover { background: #FDFBF8; }
+    .benefit-icon {
+      width: 36px; height: 36px; margin-bottom: 20px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .benefit-icon svg { width: 28px; height: 28px; stroke: var(--gold); fill: none; stroke-width: 1.2; }
+    .benefit-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; font-weight: 400; color: var(--ink); margin-bottom: 10px;
+    }
+    .benefit-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+    .benefit-tag {
+      display: inline-block; margin-top: 16px;
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); border: 1px solid rgba(184,154,90,0.35); padding: 4px 12px;
+    }
+
+    /* ── MEMBERSHIP ── */
+    .membership { background: var(--ink); }
+    .membership .section-label { color: var(--gold-lt); }
+    .membership .section-title { color: var(--white); }
+    .membership .section-title em { color: var(--gold-lt); }
+    .mem-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 56px; align-items: start;
+    }
+    .mem-card {
+      border: 1px solid rgba(255,255,255,0.12); padding: 48px;
+    }
+    .mem-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 56px; font-weight: 300; color: var(--gold-lt); line-height: 1;
+    }
+    .mem-price sup { font-size: 22px; vertical-align: super; }
+    .mem-price-label { font-size: 11px; letter-spacing: 0.14em; color: rgba(255,255,255,0.45); margin-top: 6px; }
+    .mem-divider { border-top: 1px solid rgba(255,255,255,0.1); margin: 32px 0; }
+    .mem-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .mem-list li {
+      display: flex; gap: 14px; align-items: flex-start;
+      font-size: 13px; color: rgba(255,255,255,0.72); line-height: 1.55;
+    }
+    .mem-list li::before {
+      content: '—'; color: var(--gold-lt); flex-shrink: 0; font-size: 12px; margin-top: 2px;
+    }
+    .mem-redeem { }
+    .mem-redeem-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 300; color: var(--white); margin-bottom: 24px;
+    }
+    .redeem-list { display: flex; flex-direction: column; gap: 0; }
+    .redeem-item {
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; gap: 20px;
+      font-size: 13px; color: rgba(255,255,255,0.7);
+    }
+    .redeem-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-lt); flex-shrink: 0; }
+
+    /* ── PROMISE ── */
+    .promise {
+      text-align: center; padding: 120px 60px;
+      background: var(--cream);
+    }
+    .promise-inner { max-width: 720px; margin: 0 auto; }
+    .promise-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 3.5vw, 42px); font-weight: 300; font-style: italic;
+      color: var(--ink); line-height: 1.45; margin: 32px 0;
+    }
+    .promise-attr { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink); padding: 60px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 32px;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 300; letter-spacing: 0.1em;
+      color: var(--white);
+    }
+    .footer-logo span { color: var(--gold-lt); }
+    .footer-note { font-size: 11px; letter-spacing: 0.08em; color: rgba(255,255,255,0.3); margin-top: 8px; }
+    .footer-links { display: flex; gap: 32px; }
+    .footer-links a {
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.4); text-decoration: none; transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--gold-lt); }
+
+    /* ── SCROLL FADE ── */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 18px 24px; }
+      .nav-links { display: none; }
+      section { padding: 72px 24px; }
+      .intro { padding: 60px 24px; }
+      .intro-inner { grid-template-columns: 1fr; gap: 40px; }
+      .mem-layout { grid-template-columns: 1fr; gap: 40px; }
+      footer { padding: 48px 24px; flex-direction: column; align-items: flex-start; }
+      .hero::before, .hero::after { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">The Leela <span>Privé</span></a>
+  <ul class="nav-links">
+    <li><a href="#benefits">Privileges</a></li>
+    <li><a href="#membership">Membership</a></li>
+    <li><a href="#promise">Our Promise</a></li>
+    <li><a href="#enrol">Enquire</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-eyebrow">An Invitation-Only Recognition Programme</span>
+  <h1>Elevated Privileges.<br /><em>Exclusive</em> Recognition.</h1>
+  <p class="hero-sub">Leela Privé is crafted for our most discerning guests — those who make The Leela their preferred address.</p>
+  <div class="hero-cta">
+    <a href="#membership" class="btn-primary">Discover Membership</a>
+    <a href="#benefits" class="btn-ghost">View Privileges</a>
+  </div>
+</section>
+
+<!-- INTRO STRIP -->
+<div class="intro">
+  <div class="intro-inner">
+    <div class="intro-text fade-in">
+      <span class="section-label">About Leela Privé</span>
+      <h2 class="section-title" style="margin-bottom:24px;">More than a membership.<br/><em>A recognition.</em></h2>
+      <p>Whether you travel for business, leisure, or special celebrations, Leela Privé ensures every stay is complemented by the signature warmth, luxury, and gracious hospitality that define The Leela experience.</p>
+      <p>Valid for 12 months from the date of enrolment, your membership unlocks a curated suite of privileges across The Leela Hotels, Palaces and Resorts portfolio.</p>
+    </div>
+    <div class="intro-stat fade-in">
+      <div class="stat-card">
+        <div class="stat-number">10%</div>
+        <div class="stat-desc">Additional value credit on your annual contribution</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">20%</div>
+        <div class="stat-desc">Savings across Food &amp; Beverage and Spa &amp; Wellness</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<section class="benefits" id="benefits">
+  <div class="section-inner">
+    <span class="section-label fade-in">Member Advantages</span>
+    <h2 class="section-title fade-in">A curated suite<br/>of <em>privileges</em>.</h2>
+    <div class="benefits-grid">
+
+      <div class="benefit-item fade-in">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        </div>
+        <div class="benefit-title">Value Credit</div>
+        <div class="benefit-desc">Receive 10% additional credit on your annual contribution, extending the value of every rupee invested in your membership.</div>
+        <span class="benefit-tag">10% Additional</span>
+      </div>
+
+      <div class="benefit-item fade-in">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </div>
+        <div class="benefit-title">Dining Privileges</div>
+        <div class="benefit-desc">Up to 20% savings on Food &amp; Beverage across all participating restaurants and bars within The Leela portfolio.</div>
+        <span class="benefit-tag">Up to 20% Off</span>
+      </div>
+
+      <div class="benefit-item fade-in">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        </div>
+        <div class="benefit-title">Spa &amp; Wellness</div>
+        <div class="benefit-desc">A 20% saving at The Leela Spa &amp; Wellness — your gateway to curated rejuvenation within our sanctuaries.</div>
+        <span class="benefit-tag">20% Saving</span>
+      </div>
+
+      <div class="benefit-item fade-in">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M8 8V5a4 4 0 018 0v3"/></svg>
+        </div>
+        <div class="benefit-title">Room Upgrades</div>
+        <div class="benefit-desc">Complimentary room upgrades, subject to availability, ensuring you are always placed in a space that reflects your standing.</div>
+        <span class="benefit-tag">Complimentary</span>
+      </div>
+
+      <div class="benefit-item fade-in">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+        </div>
+        <div class="benefit-title">Priority Reservations</div>
+        <div class="benefit-desc">First access to rooms, dining venues, and wellness experiences — your preferences always take precedence.</div>
+        <span class="benefit-tag">Priority Access</span>
+      </div>
+
+      <div class="benefit-item fade-in">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="benefit-title">GHA Discovery Tiers</div>
+        <div class="benefit-desc">Accelerated upgrades to higher GHA DISCOVERY membership tiers, broadening your privileges across the global portfolio.</div>
+        <span class="benefit-tag">Accelerated Status</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section class="membership" id="membership">
+  <div class="section-inner">
+    <span class="section-label fade-in">Enrolment</span>
+    <h2 class="section-title fade-in">Reserved for those who<br/>choose <em>The Leela</em>.</h2>
+    <div class="mem-layout">
+      <div class="mem-card fade-in">
+        <div class="mem-price"><sup>₹</sup>4,00,000</div>
+        <div class="mem-price-label">Annual contribution · Valid 12 months</div>
+        <div class="mem-divider"></div>
+        <ul class="mem-list">
+          <li>10% additional value credit on annual contribution</li>
+          <li>Up to 20% savings on Food &amp; Beverage</li>
+          <li>20% savings at The Leela Spa &amp; Wellness</li>
+          <li>Complimentary room upgrades (subject to availability)</li>
+          <li>Priority reservations — rooms, dining &amp; wellness</li>
+          <li>Exclusive member-only offers and curated experiences</li>
+          <li>Accelerated GHA DISCOVERY membership tier upgrades</li>
+          <li>Personalized recognition across The Leela portfolio</li>
+        </ul>
+        <div class="mem-divider"></div>
+        <a href="#enrol" class="btn-primary" style="display:inline-block; margin-top:8px;">Request Enrolment</a>
+      </div>
+      <div class="mem-redeem fade-in">
+        <div class="mem-redeem-title">Redeem your credits across</div>
+        <div class="redeem-list">
+          <div class="redeem-item"><div class="redeem-dot"></div>Luxury accommodation across The Leela Hotels, Palaces &amp; Resorts</div>
+          <div class="redeem-item"><div class="redeem-dot"></div>Signature dining and beverage experiences</div>
+          <div class="redeem-item"><div class="redeem-dot"></div>Spa and wellness treatments</div>
+          <div class="redeem-item"><div class="redeem-dot"></div>Curated celebrations and select hotel experiences</div>
+        </div>
+        <div style="margin-top: 48px; padding: 32px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03);">
+          <div style="font-size:12px; letter-spacing:0.08em; color:rgba(255,255,255,0.4); margin-bottom:12px; text-transform:uppercase;">A note on Leela Privé</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:18px; font-style:italic; color:rgba(255,255,255,0.75); line-height:1.6;">
+            "In luxury hospitality, everyone wants to feel special — some guests insist on proving it, repeatedly."
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE -->
+<section class="promise" id="promise">
+  <div class="promise-inner fade-in">
+    <span class="section-label">The Leela Privé Promise</span>
+    <div class="promise-quote">
+      "More than a membership — a recognition programme that rewards loyalty with exceptional value, personalized attention, and exclusive access to experiences that celebrate the art of Indian luxury hospitality."
+    </div>
+    <div class="promise-attr">The Leela Hotels, Palaces and Resorts</div>
+    <div style="margin-top: 52px;">
+      <a href="#enrol" class="btn-primary">Enquire About Membership</a>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRE -->
+<section style="background: var(--white); padding: 100px 60px;" id="enrol">
+  <div class="section-inner" style="max-width: 640px; text-align:center;">
+    <span class="section-label fade-in">Enquire</span>
+    <h2 class="section-title fade-in" style="margin-bottom:16px;">Begin your Leela<br/><em>Privé</em> journey.</h2>
+    <p class="fade-in" style="color:var(--ink-soft); margin-bottom:48px;">Our Guest Relations team will reach out to guide you through the enrolment process and answer any questions about your membership.</p>
+    <div class="fade-in" style="display:flex; flex-direction:column; gap:16px; text-align:left;">
+      <input type="text" placeholder="Full Name" style="padding:16px 20px; border:1px solid var(--rule); background:var(--ivory); font-family:'Jost',sans-serif; font-size:14px; color:var(--ink); outline:none; width:100%; transition: border-color .2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--rule)'"/>
+      <input type="email" placeholder="Email Address" style="padding:16px 20px; border:1px solid var(--rule); background:var(--ivory); font-family:'Jost',sans-serif; font-size:14px; color:var(--ink); outline:none; width:100%; transition: border-color .2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--rule)'"/>
+      <input type="tel" placeholder="Phone Number" style="padding:16px 20px; border:1px solid var(--rule); background:var(--ivory); font-family:'Jost',sans-serif; font-size:14px; color:var(--ink); outline:none; width:100%; transition: border-color .2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--rule)'"/>
+      <textarea placeholder="Any message or preference (optional)" rows="3" style="padding:16px 20px; border:1px solid var(--rule); background:var(--ivory); font-family:'Jost',sans-serif; font-size:14px; color:var(--ink); outline:none; resize:vertical; width:100%; transition: border-color .2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--rule)'"></textarea>
+      <button onclick="alert('Thank you. Our Guest Relations team will be in touch shortly.')" class="btn-primary" style="width:100%; font-family:\'Jost\',sans-serif; font-size:10px; cursor:pointer;">Submit Enquiry</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">The Leela <span>Privé</span></div>
+    <div class="footer-note">© 2026 The Leela Hotels, Palaces and Resorts. All rights reserved.</div>
+  </div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms &amp; Conditions</a>
+    <a href="#">GHA Discovery</a>
+    <a href="https://www.theleela.com" target="_blank">theleela.com</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll-triggered fade-ins
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
